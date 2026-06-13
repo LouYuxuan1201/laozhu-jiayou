@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老朱，加油！</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 59, 212, .38), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(0, 229, 255, .34), transparent 30%),
+        radial-gradient(circle at 50% 92%, rgba(255, 196, 0, .22), transparent 28%),
+        #070815;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 75%);
+      z-index: 0;
+    }
+    .orb {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: .45;
+      animation: float 9s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    .orb.one { left: -110px; top: 180px; background: #ff2bd6; }
+    .orb.two { right: -120px; top: 420px; background: #00f0ff; animation-delay: -3s; }
+    .orb.three { left: 35%; bottom: -180px; background: #ffe600; animation-delay: -6s; }
+    @keyframes float { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(36px, -42px, 0) scale(1.13); } }
+    .page { position: relative; z-index: 1; }
+    header {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 56px 22px;
+      text-align: center;
+    }
+    .hero {
+      width: min(1120px, 100%);
+      padding: clamp(28px, 5vw, 68px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 38px;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.04));
+      box-shadow: 0 30px 100px rgba(0,0,0,.45), inset 0 0 55px rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 180deg, #00f0ff, #ff2bd6, #ffe600, #00f0ff);
+      opacity: .22;
+      filter: blur(28px);
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero > * { position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(0,240,255,.14);
+      border: 1px solid rgba(0,240,255,.34);
+      color: #aefaff;
+      letter-spacing: .18em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 24px 0 16px;
+      font-size: clamp(64px, 13vw, 168px);
+      line-height: .9;
+      letter-spacing: -.08em;
+      filter: drop-shadow(0 0 24px rgba(0,240,255,.95)) drop-shadow(0 0 42px rgba(255,43,214,.88));
+    }
+    h1 span {
+      display: block;
+      color: #fff;
+      background: linear-gradient(90deg, #ffffff 0%, #fff36b 18%, #00f0ff 38%, #ffffff 52%, #ff2bd6 74%, #ffe600 100%);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: clamp(1px, .22vw, 4px) rgba(255,255,255,.68);
+      text-shadow:
+        0 4px 0 #10152c,
+        0 10px 0 rgba(255,43,214,.55),
+        0 0 18px rgba(255,255,255,.95),
+        0 0 46px rgba(0,240,255,.95),
+        0 0 82px rgba(255,230,0,.75);
+      animation: shine 2.2s linear infinite, titlePulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes shine { to { background-position: 260% center; } }
+    @keyframes titlePulse { to { transform: scale(1.025) skewX(-2deg); } }
+    .slogan {
+      margin: 0 auto 30px;
+      max-width: 780px;
+      color: rgba(255,255,255,.82);
+      font-size: clamp(18px, 2.5vw, 28px);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #07101e;
+      background: linear-gradient(90deg, #00f0ff, #ffe600);
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(0,240,255,.25);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 42px rgba(255,230,0,.28); }
+    .btn.alt { color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24); }
+    .ticker {
+      display: flex;
+      overflow: hidden;
+      border-block: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      transform: rotate(-1deg) scale(1.02);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 34px;
+      padding: 16px 0;
+      white-space: nowrap;
+      animation: marquee 16s linear infinite;
+      font-size: clamp(18px, 3vw, 34px);
+      font-weight: 1000;
+      color: #ffe600;
+      text-shadow: 0 0 18px rgba(255,230,0,.75);
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    main { padding: 74px 20px 96px; }
+    .section {
+      width: min(1180px, 100%);
+      margin: 0 auto 42px;
+      padding: clamp(18px, 3vw, 30px);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 24px 80px rgba(0,0,0,.34);
+      backdrop-filter: blur(14px);
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 58px);
+      letter-spacing: -.04em;
+    }
+    .section p { margin: 8px 0 0; color: rgba(255,255,255,.72); font-size: 17px; line-height: 1.65; }
+    .controls { display: flex; gap: 10px; flex-shrink: 0; }
+    .nav-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .nav-btn:hover { background: #fff; color: #07101e; transform: scale(1.08); }
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(230px, 31%);
+      gap: 18px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline mandatory;
+      padding: 8px 4px 18px;
+      scrollbar-width: thin;
+    }
+    .card {
+      scroll-snap-align: start;
+      min-height: 340px;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      background: #111827;
+      box-shadow: 0 18px 38px rgba(0,0,0,.34);
+      isolation: isolate;
+      transition: transform .26s ease, box-shadow .26s ease;
+      cursor: zoom-in;
+    }
+    .card:hover { transform: translateY(-8px) rotate(.6deg); box-shadow: 0 28px 58px rgba(0,240,255,.18); }
+    .card img {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .45s ease;
+    }
+    .card:hover img { transform: scale(1.11); }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.08) 58%, transparent);
+      z-index: 1;
+    }
+    .caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      min-height: 34px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.36);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.9);
+      font-weight: 900;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .caption strong { display: none; }
+    .caption small { color: rgba(255,255,255,.88); font-weight: 900; }
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .mosaic .card { min-height: 340px; }
+    .mosaic .card img { min-height: 340px; }
+    .finale {
+      width: min(980px, 100%);
+      margin: 72px auto 0;
+      text-align: center;
+      padding: clamp(30px, 6vw, 64px);
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,43,214,.22), rgba(0,240,255,.16), rgba(255,230,0,.16));
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .finale h2 { font-size: clamp(42px, 9vw, 108px); text-shadow: 0 0 35px rgba(255,43,214,.7); }
+    .finale p { color: rgba(255,255,255,.86); font-size: clamp(18px, 2.7vw, 28px); font-weight: 800; }
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 8px;
+      height: 18px;
+      background: var(--c);
+      left: var(--x);
+      animation: fall var(--d) linear infinite;
+      opacity: .8;
+      z-index: 0;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3,5,14,.86);
+      backdrop-filter: blur(18px);
+      z-index: 100;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img {
+      max-width: min(1120px, 94vw);
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 24px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 28px 90px rgba(0,0,0,.7), 0 0 60px rgba(0,240,255,.28);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+    @media (max-width: 820px) {
+      .section-head { align-items: start; flex-direction: column; }
+      .carousel { grid-auto-columns: minmax(230px, 78%); }
+      .mosaic { grid-template-columns: 1fr; }
+      .card, .card img, .mosaic .card, .mosaic .card img { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  <div class="confetti" style="--x:8%;--c:#00f0ff;--d:7s"></div><div class="confetti" style="--x:18%;--c:#ff2bd6;--d:9s"></div><div class="confetti" style="--x:31%;--c:#ffe600;--d:8s"></div><div class="confetti" style="--x:48%;--c:#00ff9d;--d:10s"></div><div class="confetti" style="--x:63%;--c:#00f0ff;--d:8.5s"></div><div class="confetti" style="--x:76%;--c:#ff2bd6;--d:7.5s"></div><div class="confetti" style="--x:91%;--c:#ffe600;--d:9.5s"></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="关闭大图">×</button><img src="" alt="大图预览"></div>
+  <div class="page">
+    <header>
+      <section class="hero">
+        <div class="badge">Super Energy Mode</div>
+        <h1><span>老朱</span><span>加油！</span></h1>
+        <p class="slogan">一路走南闯北，一边认真办公，一边吃好喝好玩好。今天全场高能开麦：老朱，稳住节奏，继续闪闪发光！祝生意兴隆、工作室牛逼、业务开遍全球！</p>
+        <div class="cta-row">
+          <a class="btn" href="#travel">开启加油巡礼</a>
+          <button class="btn alt" id="boostBtn">一键打气</button>
+        </div>
+      </section>
+    </header>
+
+    <div class="ticker"><div class="ticker-track">
+      <span>老朱加油 · 生意兴隆 · 工作室牛逼 · 业务开遍全球 · 状态拉满 · 运气爆棚 · </span><span>老朱加油 · 生意兴隆 · 工作室牛逼 · 业务开遍全球 · 状态拉满 · 运气爆棚 · </span>
+    </div></div>
+
+    <main>
+      <section class="section" id="travel" data-carousel>
+        <div class="section-head"><div><h2>旅行高光局</h2><p>山河湖海都见证：老朱的下一站，还是更精彩。</p></div><div class="controls"><button class="nav-btn prev">‹</button><button class="nav-btn next">›</button></div></div>
+        <div class="carousel">
+          <article class="card"><img src="旅行1.jpg" alt="旅行1"><div class="caption"><small>出发就是胜利</small></div></article>
+          <article class="card"><img src="旅行2.jpg" alt="旅行2"><div class="caption"><small>风景给你撑场</small></div></article>
+          <article class="card"><img src="旅行3.jpg" alt="旅行3"><div class="caption"><small>好运正在靠近</small></div></article>
+          <article class="card"><img src="旅行4.png" alt="旅行4"><div class="caption"><small>一路能量拉满</small></div></article>
+          <article class="card"><img src="旅行5.jpg" alt="旅行5"><div class="caption"><small>保持热爱</small></div></article>
+          <article class="card"><img src="旅行6.jpg" alt="旅行6"><div class="caption"><small>继续向前</small></div></article>
+          <article class="card"><img src="旅行7.jpg" alt="旅行7"><div class="caption"><small>快乐抵达</small></div></article>
+          <article class="card"><img src="旅行8.png" alt="旅行8"><div class="caption"><small>高光时刻</small></div></article>
+          <article class="card"><img src="旅行9.jpg" alt="旅行9"><div class="caption"><small>气势如虹</small></div></article>
+          <article class="card"><img src="旅行10.jpg" alt="旅行10"><div class="caption"><small>步步生风</small></div></article>
+          <article class="card"><img src="旅行11.jpg" alt="旅行11"><div class="caption"><small>满载而归</small></div></article>
+          <article class="card"><img src="旅行12.jpg" alt="旅行12"><div class="caption"><small>一路开阔</small></div></article>
+          <article class="card"><img src="旅行13.jpg" alt="旅行13"><div class="caption"><small>继续精彩</small></div></article>
+        </div>
+      </section>
+
+      <section class="section" data-carousel>
+        <div class="section-head"><div><h2>走南闯北</h2><p>见过世面，扛得住事，老朱就是稳。</p></div><div class="controls"><button class="nav-btn prev">‹</button><button class="nav-btn next">›</button></div></div>
+        <div class="carousel">
+          <article class="card"><img src="走南闯北1.jpg" alt="走南闯北1"><div class="caption"><small>胆量在线</small></div></article>
+          <article class="card"><img src="走南闯北2.webp" alt="走南闯北2"><div class="caption"><small>经验加成</small></div></article>
+          <article class="card"><img src="走南闯北3.jpg" alt="走南闯北3"><div class="caption"><small>格局打开</small></div></article>
+          <article class="card"><img src="走南闯北5.png" alt="走南闯北5"><div class="caption"><small>气场全开</small></div></article>
+        </div>
+      </section>
+
+      <section class="section" data-carousel>
+        <div class="section-head"><div><h2>办公战神模式</h2><p>认真起来很靠谱，冲起来很带劲：今天也要高效拿下。</p></div><div class="controls"><button class="nav-btn prev">‹</button><button class="nav-btn next">›</button></div></div>
+        <div class="carousel">
+          <article class="card"><img src="办公1.jpg" alt="办公1"><div class="caption"><small>专注力启动</small></div></article>
+          <article class="card"><img src="办公2.jpg" alt="办公2"><div class="caption"><small>效率爆表</small></div></article>
+          <article class="card"><img src="办公3.webp" alt="办公3"><div class="caption"><small>思路清晰</small></div></article>
+          <article class="card"><img src="办公4.webp" alt="办公4"><div class="caption"><small>稳稳推进</small></div></article>
+          <article class="card"><img src="办公5.jpg" alt="办公5"><div class="caption"><small>一把拿下</small></div></article>
+          <article class="card"><img src="办公6.webp" alt="办公6"><div class="caption"><small>收工漂亮</small></div></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>美食补给站</h2><p>吃饱喝足，能量续满，老朱继续冲！</p></div></div>
+        <div class="mosaic">
+          <article class="card"><img src="美食1.jpg" alt="美食1"><div class="caption"><small>快乐回血</small></div></article>
+          <article class="card"><img src="美食2.jpg" alt="美食2"><div class="caption"><small>好运加餐</small></div></article>
+          <article class="card"><img src="美食3.jpg" alt="美食3"><div class="caption"><small>幸福满格</small></div></article>
+          <article class="card"><img src="美食4.webp" alt="美食4"><div class="caption"><small>味蕾加油</small></div></article>
+          <article class="card"><img src="美食5.jpg" alt="美食5"><div class="caption"><small>战斗续航</small></div></article>
+          <article class="card"><img src="运动1.jpg" alt="运动1"><div class="caption"><small>体力在线</small></div></article>
+        </div>
+      </section>
+
+      <section class="section" data-carousel>
+        <div class="section-head"><div><h2>下午茶回血舱</h2><p>短暂休息不是停下，是为了下一轮更猛地出发。</p></div><div class="controls"><button class="nav-btn prev">‹</button><button class="nav-btn next">›</button></div></div>
+        <div class="carousel">
+          <article class="card"><img src="下午茶1.jpg" alt="下午茶1"><div class="caption"><small>心情变甜</small></div></article>
+          <article class="card"><img src="下午茶2.jpg" alt="下午茶2"><div class="caption"><small>轻松一下</small></div></article>
+          <article class="card"><img src="下午茶3.jpg" alt="下午茶3"><div class="caption"><small>灵感续杯</small></div></article>
+          <article class="card"><img src="下午茶4.webp" alt="下午茶4"><div class="caption"><small>快乐回血</small></div></article>
+          <article class="card"><img src="下午茶5.webp" alt="下午茶5"><div class="caption"><small>压力清零</small></div></article>
+          <article class="card"><img src="下午茶6.webp" alt="下午茶6"><div class="caption"><small>重新起飞</small></div></article>
+          <article class="card"><img src="下午茶7.webp" alt="下午茶7"><div class="caption"><small>状态回归</small></div></article>
+          <article class="card"><img src="下午茶8.webp" alt="下午茶8"><div class="caption"><small>能量加倍</small></div></article>
+          <article class="card"><img src="下午茶9.webp" alt="下午茶9"><div class="caption"><small>满血复活</small></div></article>
+        </div>
+      </section>
+
+      <section class="finale">
+        <h2>老朱，加油！</h2>
+        <p>你负责向前，我们负责呐喊。祝老朱顺风顺水、越战越勇、生意兴隆、财源广进！工作室越来越牛逼，业务一路开到全球，订单多到接不过来！</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach((section) => {
+      const carousel = section.querySelector('.carousel');
+      const prev = section.querySelector('.prev');
+      const next = section.querySelector('.next');
+      const move = () => Math.max(260, carousel.clientWidth * 0.78);
+      prev.addEventListener('click', () => carousel.scrollBy({ left: -move(), behavior: 'smooth' }));
+      next.addEventListener('click', () => carousel.scrollBy({ left: move(), behavior: 'smooth' }));
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const closeLightbox = () => {
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    };
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.currentSrc || img.getAttribute('src');
+        lightboxImg.alt = img.getAttribute('alt') || '大图预览';
+        lightbox.classList.add('show');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox || event.target.classList.contains('lightbox-close')) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeLightbox();
+    });
+
+    const cheers = ['老朱，加油！', '老朱，稳了！', '老朱，冲冲冲！', '老朱，今天必拿下！', '老朱，能量爆棚！', '生意兴隆！', '工作室牛逼！', '业务开遍全球！'];
+    document.getElementById('boostBtn').addEventListener('click', () => {
+      const burst = document.createElement('div');
+      burst.textContent = cheers[Math.floor(Math.random() * cheers.length)];
+      burst.style.cssText = 'position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);z-index:99;padding:18px 28px;border-radius:999px;background:linear-gradient(90deg,#00f0ff,#ff2bd6,#ffe600);color:#07101e;font-size:clamp(24px,5vw,58px);font-weight:1000;box-shadow:0 0 60px rgba(255,230,0,.7);pointer-events:none;transition:all .8s cubic-bezier(.2,1.4,.4,1);white-space:nowrap;';
+      document.body.appendChild(burst);
+      requestAnimationFrame(() => {
+        burst.style.transform = 'translate(-50%,-50%) scale(1.08)';
+        burst.style.opacity = '1';
+      });
+      setTimeout(() => {
+        burst.style.transform = 'translate(-50%,-120%) scale(1.25)';
+        burst.style.opacity = '0';
+      }, 650);
+      setTimeout(() => burst.remove(), 1500);
+    });
+  </script>
+</body>
+</html>
